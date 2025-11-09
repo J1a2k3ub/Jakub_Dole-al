@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="cs">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Jakub Doležal — web developer</title>
+
+  <!-- Jednoduchá favicon JD (můžeš nahradit vlastním souborem) -->
+  <link rel="icon" href="img/ikona.png">
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="hlavicka">
+    <nav class="navigace">
+      <a class="znacka" href="#uvod">JD</a>
+
+      <button class="hamburger" aria-label="Menu" aria-controls="mobilni-menu" aria-expanded="false">
+        <span class="cara"></span>
+        <span class="cara"></span>
+        <span class="cara"></span>
+      </button>
+
+      <div class="odkazy">
+        <a href="#o-mne">O mně</a>
+        <a href="#projekt">Projekt</a>
+        <a href="#kontakt">Kontakt</a>
+      </div>
+    </nav>
+
+    <!-- Fullscreen černý overlay -->
+    <div id="mobilni-menu" class="mobilni-menu" role="dialog" aria-modal="true">
+      <a href="#o-mne" class="mobilni-odkaz">O mně</a>
+      <a href="#projekt" class="mobilni-odkaz">Projekt</a>
+      <a href="#kontakt" class="mobilni-odkaz">Kontakt</a>
+    </div>
+  </header>
+
+  <main id="uvod" class="obal">
+    <!-- Úvod -->
+    <section id="o-mne" class="sekce uvod">
+      <h1 class="mega">Ahoj,<br>jmenuji se <span class="důraz">Jakub Doležal</span></h1>
+      <p class="super">web developer</p>
+    </section>
+
+    <!-- Jeden projekt -->
+    <section id="projekt" class="sekce">
+      <h2 class="velky">Projekt</h2>
+
+      <div class="projekt">
+        <a class="projekt-odkaz" href="https://j1a2k3ub.github.io/StudioVm_UKAZKA/index.html" target="_blank" rel="noopener">
+          <span class="projekt-nazev">Studio Cool Velké Meziříčí</span>
+          <img src="projekty/ukazka.png" alt="Náhled projektu" class="projekt-fotka">
+        </a>
+      </div>
+    </section>
+
+    <!-- Kontakt -->
+    <section id="kontakt" class="sekce">
+      <h2 class="velky">Kontakt</h2>
+      <p class="kontakt-radek">
+        <span>E-mail:</span>
+        <a href="mailto:dolezaljakub.git@gmail.com">dolezaljakub.git@gmail.com</a>
+      </p>
+      <p class="kontakt-radek">
+        <span>GitHub:</span>
+        <a href="https://github.com/j1a2k3ub" target="_blank" rel="noopener">github.com/j1a2k3ub</a>
+      </p>
+    </section>
+  </main>
+
+  <footer class="pata">
+    © <span id="rok"></span> Jakub Doležal
+  </footer>
+
+  <script src="script.js"></script>
+</body>
+</html>

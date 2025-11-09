@@ -1,0 +1,167 @@
+:root {
+  --pozadi: #000;
+  --text: #fff;
+  --sedy: #9ca3af;
+  --ramecek: #1a1a1a;
+}
+
+html { scroll-behavior: smooth; }
+* { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--pozadi);
+  color: var(--text);
+  font: 16px/1.6 system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Arial, sans-serif;
+}
+
+/* odkazy */
+a { color: var(--text); text-decoration: none; }
+a:hover, a:focus { text-decoration: underline; }
+
+/* header/nav – držené nad obsahem i nad overlayem (kvůli tlačítku) */
+.hlavicka {
+  position: sticky;
+  top: 0;
+  z-index: 120;                  /* nad overlayem */
+  background: rgba(0,0,0,.85);
+  border-bottom: 1px solid var(--ramecek);
+  backdrop-filter: blur(6px);
+}
+.navigace {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.znacka { font-weight: 800; letter-spacing: .5px; }
+.odkazy a { margin-left: 16px; }
+
+/* hamburger */
+.hamburger {
+  display: none;                 /* desktop skrytý */
+  background: transparent;
+  border: 0;
+  padding: 6px;
+  cursor: pointer;
+  position: relative;
+  z-index: 130;                  /* nejvýš – vždy kliknutelný */
+}
+.hamburger .cara {
+  display: block;
+  width: 22px;
+  height: 2px;
+  background: var(--text);
+  margin: 4px 0;
+  transition: transform .2s, opacity .2s;
+}
+
+/* fullscreen mobilní menu – SLIDEOVER zprava -> doleva */
+.mobilni-menu {
+  position: fixed;
+  inset: 0;
+  width: 100vw;
+  height: 100vh;
+  background: #000;              /* plná černá */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  flex-direction: column;
+  gap: 28px;
+  padding: 24px;
+
+  transform: translateX(100%);   /* výchozí: schované vpravo */
+  transition: transform .35s ease;
+  z-index: 110;                  /* pod headerem, nad obsahem */
+}
+.mobilni-odkaz { font-size: 32px; }
+
+/* hlavní obsah */
+.obal {
+  max-width: 960px;
+  margin: 0 auto;
+  padding: 24px 16px 64px;
+}
+.sekce {
+  padding: 72px 0;
+  border-bottom: 1px solid var(--ramecek);
+}
+.sekce:last-of-type { border-bottom: 0; }
+
+/* velká typografie pro poutavé texty */
+.mega {
+  font-size: clamp(40px, 7vw, 88px);
+  line-height: 1.1;
+  margin: 0 0 8px;
+}
+.super {
+  font-size: clamp(20px, 3.5vw, 32px);
+  color: var(--sedy);
+  margin: 0;
+}
+.velky {
+  font-size: clamp(24px, 4vw, 40px);
+  margin: 0 0 12px;
+}
+.důraz { font-weight: 700; }
+
+/* projekt – velká fotka, plynulý opožděný hover na desktopu */
+.projekt { position: relative; margin-top: 20px; }
+.projekt-odkaz { display: inline-block; position: relative; overflow: hidden; }
+.projekt-nazev {
+  font-size: 20px;
+  border-bottom: 1px solid var(--ramecek);
+  padding-bottom: 4px;
+  display: inline-block;
+}
+.projekt-fotka {
+  display: block;
+  width: 100%;
+  max-width: 900px;
+  margin-top: 24px;
+  opacity: 0;
+  transform: scale(1.02);
+  transition: opacity .6s ease .25s, transform 1s ease;
+  border: 1px solid var(--ramecek);
+}
+@media (hover: hover) and (pointer: fine) {
+  .projekt-odkaz:hover .projekt-fotka {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* kontakt */
+.kontakt-radek { margin: 8px 0; }
+.kontakt-radek span { display: inline-block; width: 80px; color: var(--sedy); }
+
+/* pata */
+.pata {
+  border-top: 1px solid var(--ramecek);
+  text-align: center;
+  padding: 16px;
+  color: var(--sedy);
+}
+
+/* mobilní rozvržení */
+@media (max-width: 720px) {
+  .odkazy { display: none; }     /* horní odkazy pryč, jen hamburger */
+  .hamburger { display: inline-block; }
+  /* na mobilu fotka stále viditelná (bez hover animace) */
+  .projekt-fotka { opacity: 1; transform: none; transition: none; }
+}
+
+/* stav otevřeného menu */
+body.menu-otevrene { overflow: hidden; }
+body.menu-otevrene .mobilni-menu { transform: translateX(0); }
+body.menu-otevrene .hamburger .cara:nth-child(1) { transform: translateY(6px) rotate(45deg); }
+body.menu-otevrene .hamburger .cara:nth-child(2) { opacity: 0; }
+body.menu-otevrene .hamburger .cara:nth-child(3) { transform: translateY(-6px) rotate(-45deg); }
+
+/* snížení animací pro uživatele s prefers-reduced-motion */
+@media (prefers-reduced-motion: reduce) {
+  .mobilni-menu { transition: none; }
+  .hamburger .cara { transition: none; }
+}
